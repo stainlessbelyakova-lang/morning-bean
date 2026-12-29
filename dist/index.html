@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a63b2d">
+<meta name="description" content="Morning Bean — coffee, freshly baked pastries, pickup ordering and a digital coffee rewards card.">
+<title>Morning Bean — Coffee & Bakery</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/hero.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#home" aria-label="Morning Bean home"><span>morning<span class="brand-mark">✳</span></span><span>bean.</span></a>
+    <nav id="nav" aria-label="Main navigation"><a href="#menu">Menu</a><a href="#rewards">Rewards</a><a href="#visit">Visit us</a></nav>
+    <div class="header-actions">
+      <button class="bag-button" data-cart aria-label="Open order"><span class="bag-icon" aria-hidden="true"></span><span>Order</span><span class="bag-count" id="cart-count">0</span></button>
+      <button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="sun">✳</span> GOOD MORNINGS START HERE</p>
+    <h1>Better<br>mornings<br><span>by the cup.</span></h1>
+    <p class="hero-description">Specialty coffee, freshly baked treats and a little moment just for you.</p>
+    <div class="hero-actions"><a class="button primary" href="#menu">Order for pickup</a><a class="underlink" href="#rewards">Explore rewards</a></div>
+  </div>
+  <div class="hero-image"><img src="assets/hero.webp" alt="Freshly made coffee and a croissant on a sunlit café counter" width="1536" height="1024"><span class="photo-tag">COFFEE <span>+</span> GOOD COMPANY</span></div>
+</section>
+<div class="service-strip"><span>Freshly brewed every day</span><span class="strip-star">✳</span><span>Made to order</span><span class="strip-star">✳</span><span>Pick up &amp; enjoy</span></div>
+
+<section class="menu-section section" id="menu">
+  <div class="section-heading">
+    <div><p class="eyebrow"><span class="sun">✳</span> FROM OUR COUNTER</p><h2>Find your favourite.</h2></div>
+    <p>Something warm, something iced, something fresh from the oven. Pick your everyday favourite.</p>
+  </div>
+  <div class="menu-toolbar"><div class="filters" role="group" aria-label="Filter menu"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Hot coffee" aria-pressed="false">Hot coffee</button><button data-filter="Cold drinks" aria-pressed="false">Cold drinks</button><button data-filter="Bakery" aria-pressed="false">Bakery</button></div><span id="results-count" aria-live="polite"></span></div>
+  <div class="products" id="products"></div>
+</section>
+<section class="rewards" id="rewards">
+  <div class="rewards-inner">
+    <div class="rewards-copy"><p class="eyebrow"><span class="sun">✳</span> MORNING BEAN REWARDS</p><h2>Good things<br>come in cups.</h2><p>Collect one stamp for every drink you order. Eight stamps earn a drink on us — your next little moment of joy.</p><a class="button cream" href="#menu">Start collecting</a></div>
+    <div class="loyalty-card">
+      <div class="loyalty-top"><div><p>THE COFFEE CLUB</p><h3>Your rewards</h3></div><span class="loyalty-icon">✳</span></div>
+      <div class="stamps" id="stamps" aria-label="Loyalty card stamps"></div>
+      <div class="loyalty-bottom"><strong id="reward-status">0 of 8 stamps</strong><span id="reward-message">Your first cup awaits.</span></div>
+      <p class="loyalty-foot">Rewards are stored on this device.</p>
+    </div>
+  </div>
+</section>
+<section class="visit section" id="visit">
+  <div><p class="eyebrow"><span class="sun">✳</span> A LITTLE PAUSE IN YOUR DAY</p><h2>See you soon.</h2><p>Order ahead for a quick pickup, or stay for a slow coffee. Make the morning yours.</p><a class="button primary" href="#menu">Order for pickup</a></div>
+  <div class="hours"><h3>Opening hours</h3><div><span>Monday – Friday</span><strong>07:00 – 18:00</strong></div><div><span>Saturday – Sunday</span><strong>08:00 – 17:00</strong></div><p>Pickup times are displayed at checkout.</p></div>
+</section>
+</main>
+<footer><div class="footer-inner"><a class="brand" href="#home" aria-label="Morning Bean home"><span>morning<span class="brand-mark">✳</span></span><span>bean.</span></a><div><a href="#menu">Menu</a><a href="#rewards">Rewards</a><a href="#visit">Visit us</a></div><p>Morning Bean — website example.<br>Orders and rewards are local demonstrations.</p></div></footer>
+
+<dialog id="product-dialog" aria-labelledby="product-title">
+  <div class="product-dialog-inner">
+    <button class="close" type="button" data-close="product-dialog" aria-label="Close customization">×</button>
+    <div class="product-image"><img id="product-image" alt="" src="assets/flat.webp"></div>
+    <div class="product-form"><p id="product-category" class="eyebrow"></p><h2 id="product-title"></h2><p id="product-description" class="product-description"></p>
+      <form id="product-form">
+        <fieldset id="size-options"><legend>Size</legend><div class="option-row"><label><input type="radio" name="size" value="Regular" checked><span>Regular</span></label><label><input type="radio" name="size" value="Large"><span>Large + €0.70</span></label></div></fieldset>
+        <fieldset id="milk-options"><legend>Milk</legend><div class="option-row milk-row"><label><input type="radio" name="milk" value="Whole" checked><span>Whole</span></label><label><input type="radio" name="milk" value="Oat"><span>Oat + €0.40</span></label><label><input type="radio" name="milk" value="Almond"><span>Almond + €0.40</span></label></div></fieldset>
+        <div class="quantity-row"><span>Quantity</span><div class="quantity"><button type="button" id="qty-minus" aria-label="Decrease quantity">−</button><output id="product-qty">1</output><button type="button" id="qty-plus" aria-label="Increase quantity">+</button></div></div>
+        <button class="button primary wide" id="add-product" type="submit">Add to order <span id="product-price"></span></button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
+  <div class="cart-shell">
+    <header class="cart-header"><h2 id="cart-title">Your order<span id="order-item-count"></span></h2><button class="close" type="button" data-close="cart-dialog" aria-label="Close order">×</button></header>
+    <div id="cart-content">
+      <div id="cart-items"></div>
+      <div id="cart-empty" class="empty"><span>✳</span><h3>Something brewing?</h3><p>Your order is empty.</p><button class="button primary" type="button" id="back-to-menu">Browse menu</button></div>
+      <form id="checkout-form" hidden>
+        <div id="redeem-box" hidden><label class="redeem"><input type="checkbox" id="redeem-reward"> Redeem a free drink (8 stamps)</label></div>
+        <div class="totals"><div><span>Subtotal</span><strong id="subtotal"></strong></div><div id="discount-row" hidden><span>Reward discount</span><strong id="discount"></strong></div><div class="total"><span>Total</span><strong id="total"></strong></div></div>
+        <h3>Pickup details</h3>
+        <label class="form-label">Your first name<input id="pickup-name" required maxlength="60" autocomplete="given-name" placeholder="e.g. Alex"></label>
+        <label class="form-label">Pickup time<select id="pickup-time" required></select></label>
+        <p class="checkout-note">Demo checkout only. No payment is collected and no order is sent to a café.</p>
+        <button class="button primary wide" id="place-order" type="submit">Confirm preorder</button>
+        <p id="checkout-error" role="alert"></p>
+      </form>
+    </div>
+    <div id="order-success" class="success" hidden><span class="success-mark">✓</span><p class="eyebrow">ORDER CONFIRMED</p><h2>You're all set!</h2><p id="success-copy"></p><dl id="success-details"></dl><p id="success-stamps"></p><p class="checkout-note">This is a demo confirmation. No payment or real order has been made.</p><button class="button primary wide" id="success-done" type="button">Done</button></div>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
